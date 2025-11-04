@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech.Care Dashboard</title>
+    <link rel="stylesheet" href="css/style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <nav class="top-nav">
+            <div class="logo">
+                <img src="assests/TestLogo.svg" alt="Tech logo">
+            </div>
+            <div class="nav-links">
+                <a href="#"><i class="fa-solid fa-table-columns"></i> Overview</a>
+                <a href="#" class="active"><i class="fa-solid fa-users"></i> Patients</a>
+                <a href="#"><i class="fa-solid fa-calendar-days"></i> Schedule</a>
+                <a href="#"><i class="fa-solid fa-message"></i> Message</a>
+                <a href="#"><i class="fa-solid fa-file-invoice-dollar"></i> Transactions</a>
+            </div>
+            <div class="user-profile">
+                <img src="assests/senior-woman-doctor-and-portrait-smile-for-health-2023-11-27-05-18-16-utc@2x.png" alt="Dr. Simmons">
+                <div class="user-info">
+                    <strong>Dr. Jose Simmons</strong>
+                    <span>General Practitioner</span>
+                </div>
+                <i class="fa-solid fa-ellipsis-h"></i>
+                <i class="fa-solid fa-gear"></i>
+            </div>
+        </nav>
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Patients</h2>
+                <i class="fa-solid fa-search"></i>
+            </div>
+            <ul class="patient-list" id="patient-list">
+                <li>Loading...</li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2>Diagnosis History</h2>
+
+            <div class="chart-container card">
+                <div class="chart-header">
+                    <h3>Blood Pressure</h3>
+                    <span>Last 6 months <i class="fa-solid fa-chevron-down"></i></span>
+                </div>
+                <div class="chart-body">
+                    <canvas id="bloodPressureChart"></canvas>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background-color: #E91E63;"></span>
+                            <span class="legend-title">Systolic</span>
+                            <strong id="systolic-value">--</strong>
+                            <span id="systolic-levels" class="legend-levels">--</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background-color: #805AD5;"></span>
+                            <span class="legend-title">Diastolic</span>
+                            <strong id="diastolic-value">--</strong>
+                            <span id="diastolic-levels" class="legend-levels">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vitals-container">
+                <div class="card vital-card">
+                    <i class="fa-solid fa-lungs icon-bg-blue"></i>
+                    <span class="vital-title">Respiratory Rate</span>
+                    <strong class="vital-value" id="respiratory-rate-value">--</strong>
+                    <span class="vital-status" id="respiratory-rate-levels">--</span>
+                </div>
+                <div class="card vital-card">
+                    <i class="fa-solid fa-thermometer icon-bg-pink"></i>
+                    <span class="vital-title">Temperature</span>
+                    <strong class="vital-value" id="temperature-value">--</strong>
+                    <span class="vital-status" id="temperature-levels">--</span>
+                </div>
+                <div class="card vital-card">
+                    <i class="fa-solid fa-heart-pulse icon-bg-red"></i>
+                    <span class="vital-title">Heart Rate</span>
+                    <strong class="vital-value" id="heart-rate-value">--</strong>
+                    <span class="vital-status" id="heart-rate-levels">--</span>
+                </div>
+            </div>
+        </main>
+
+        <aside class="profile-sidebar">
+            <div class="profile-header">
+                <img id="profile-img" src="assests/Layer 2.png" alt="Patient Photo">
+                <h3 id="profile-name">Loading...</h3>
+            </div>
+            <ul class="profile-details">
+                <li>
+                    <i class="fa-solid fa-calendar-alt"></i>
+                    <div>
+                        <span>Date Of Birth</span>
+                        <strong id="profile-dob">--</strong>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-venus"></i>
+                    <div>
+                        <span>Gender</span>
+                        <strong id="profile-gender">--</strong>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <span>Contact Info.</span>
+                        <strong id="profile-contact">--</strong>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <div>
+                        <span>Emergency Contacts</span>
+                        <strong id="profile-emergency">--</strong>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-shield-alt"></i>
+                    <div>
+                        <span>Insurance Provider</span>
+                        <strong id="profile-insurance">--</strong>
+                    </div>
+                </li>
+            </ul>
+            <button class="btn-show-all">Show All Information</button>
+        </aside>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

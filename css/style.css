@@ -1,0 +1,380 @@
+/* === GLOBAL STYLES === */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #007bff; /* A blue similar to the template */
+    --active-color: #0a9a73; /* The green from the template */
+    --light-green-bg: #e6f7f3;
+    --text-primary: #333;
+    --text-secondary: #777;
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --border-color: #eef0f4;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    /* Vitals colors */
+    --blue-bg: #e7f4ff;
+    --pink-bg: #ffeeee;
+    --red-bg: #ffebeb;
+    --blue-icon: #007bff;
+    --pink-icon: #e91e63;
+    --red-icon: #f44336;
+    --low-level-color: #f44336;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+}
+
+/* === MAIN LAYOUT (CSS GRID) === */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 260px 1fr 320px; /* Sidebar | Main Content | Profile */
+    grid-template-rows: auto 1fr; /* Top Nav | Rest of content */
+    grid-template-areas:
+        "nav nav nav"
+        "sidebar main profile";
+    height: 100vh;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+/* === 1. TOP NAVIGATION === */
+.top-nav {
+    grid-area: nav;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.top-nav .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+}
+/* Style for your logo image */
+.top-nav .logo img {
+    height: 32px; /* Adjust height as needed */
+}
+
+.top-nav .nav-links {
+    display: flex;
+    gap: 16px;
+}
+.top-nav .nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.top-nav .nav-links a.active,
+.top-nav .nav-links a:hover {
+    background-color: var(--light-green-bg);
+    color: var(--active-color);
+}
+
+.top-nav .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.top-nav .user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.top-nav .user-profile .user-info {
+    display: flex;
+    flex-direction: column;
+}
+.top-nav .user-profile .user-info span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+.top-nav .user-profile i {
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+/* === 2. LEFT SIDEBAR (PATIENT LIST) === */
+.sidebar {
+    grid-area: sidebar;
+    background-color: var(--card-bg);
+    padding: 24px;
+    border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+}
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.sidebar-header i {
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.patient-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.patient-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+.patient-item img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.patient-item .patient-info {
+    flex-grow: 1;
+}
+.patient-item .patient-info span {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.patient-item i {
+    color: var(--text-secondary);
+}
+.patient-item.active {
+    background-color: var(--light-green-bg);
+}
+
+/* === 3. MAIN CONTENT === */
+.main-content {
+    grid-area: main;
+    padding: 32px;
+    overflow-y: auto;
+}
+.main-content h2 {
+    margin-bottom: 24px;
+}
+
+.chart-container {
+    margin-bottom: 24px;
+}
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.chart-header span {
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* NEW/UPDATED STYLES FOR CHART AREA */
+.chart-body {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+#bloodPressureChart {
+    flex-grow: 1; /* Chart takes available space */
+    max-width: 65%; /* Give space for legend */
+    height: 250px !important; /* Force height */
+}
+.chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 16px;
+    border-left: 1px solid var(--border-color);
+    padding-left: 20px;
+    flex-shrink: 0;
+}
+.legend-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    row-gap: 4px;
+    column-gap: 8px;
+}
+.legend-dot {
+    grid-row: 1 / 3;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+.legend-item .legend-title {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+.legend-item strong {
+    font-size: 1.5rem;
+    font-weight: 600;
+    grid-column: 2;
+    grid-row: 1;
+}
+.legend-levels {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.vitals-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.vital-card {
+    display: flex;
+    flex-direction: column;
+}
+.vital-card .icon-bg-blue {
+    font-size: 1.5rem;
+    color: var(--blue-icon);
+    background-color: var(--blue-bg);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+}
+.vital-card .icon-bg-pink {
+    font-size: 1.5rem;
+    color: var(--pink-icon);
+    background-color: var(--pink-bg);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+}
+.vital-card .icon-bg-red {
+    font-size: 1.5rem;
+    color: var(--red-icon);
+    background-color: var(--red-bg);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+}
+
+.vital-card .vital-title {
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+.vital-card .vital-value {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.vital-card .vital-status {
+    font-weight: 500;
+}
+.vital-card .vital-status[data-level="Lower than Average"] {
+    color: var(--low-level-color);
+}
+.vital-card .vital-status[data-level="Higher than Average"] {
+    color: var(--low-level-color); /* Or another color if desired */
+}
+
+
+/* === 4. RIGHT PROFILE SIDEBAR === */
+.profile-sidebar {
+    grid-area: profile;
+    background-color: var(--card-bg);
+    padding: 32px;
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.profile-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+.profile-header img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 16px;
+}
+.profile-header h3 {
+    font-size: 1.5rem;
+}
+
+.profile-details {
+    list-style: none;
+    width: 100%;
+    margin-bottom: 32px;
+}
+.profile-details li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.profile-details li i {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    width: 20px;
+    text-align: center;
+}
+.profile-details li div {
+    display: flex;
+    flex-direction: column;
+}
+.profile-details li div span {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.btn-show-all {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--active-color);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.btn-show-all:hover {
+    background-color: #087a5c;
+}
